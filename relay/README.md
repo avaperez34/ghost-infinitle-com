@@ -1,0 +1,3 @@
+# Ghost Relay
+Ciphertext-only store-and-forward. `node relay/relay.mjs` (PORT, GHOST_RELAY_DB env). Endpoints: GET /v1/challenge + POST /v1/register (signed-challenge proof of identity ownership), POST /v1/send, GET /v1/inbox (x-ghost-token, fetch-and-delete), POST /v1/block|unblock|report|push-subscribe, GET /health. Mailbox tokens are per-relay (client mints a distinct token per relay; only the hash is stored). Envelope allowlist strips extra/plaintext fields and preserves the signed hello incl. its reset flag.
+Limits: 256KB envelope, 500 queue/mailbox, 7-day undelivered expiry, 60 sends/min/IP. Push tickle: `node relay/push.mjs genkeys`, set VAPID_* env.
